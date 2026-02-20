@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glasba baroka - Interaktivne dejavnosti</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8e44ad 0%, #3498db 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #8e44ad;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 3em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.3em;
+        }
+        
+        .activity-section {
+            margin: 30px 0;
+            padding: 30px;
+            background: #ecf0f1;
+            border-radius: 15px;
+            border-left: 5px solid #8e44ad;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        .composer-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .composer-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+        
+        .composer-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #8e44ad;
+            box-shadow: 0 10px 30px rgba(142, 68, 173, 0.3);
+        }
+        
+        .composer-portrait {
+            font-size: 5em;
+            margin-bottom: 15px;
+        }
+        
+        .composer-name {
+            font-size: 1.5em;
+            color: #8e44ad;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .composer-dates {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .characteristics-list {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .characteristic-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            margin: 15px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .characteristic-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .characteristic-icon {
+            font-size: 2.5em;
+            margin-right: 20px;
+        }
+        
+        .listening-guide {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            margin: 25px 0;
+        }
+        
+        .piece-card {
+            background: white;
+            color: #2c3e50;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        
+        .piece-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8e44ad;
+            margin-bottom: 10px;
+        }
+        
+        .quiz-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-question {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .quiz-options {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .quiz-option {
+            padding: 18px;
+            background: #ecf0f1;
+            border: 3px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1em;
+        }
+        
+        .quiz-option:hover {
+            background: #d5dbdb;
+            transform: translateX(5px);
+        }
+        
+        .quiz-option.correct {
+            background: #2ecc71;
+            color: white;
+            border-color: #27ae60;
+        }
+        
+        .quiz-option.wrong {
+            background: #e74c3c;
+            color: white;
+            border-color: #c0392b;
+        }
+        
+        .btn {
+            background: #8e44ad;
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background: #9b59b6;
+            transform: scale(1.05);
+        }
+        
+        .score {
+            text-align: center;
+            font-size: 2em;
+            color: #8e44ad;
+            margin: 25px 0;
+            font-weight: bold;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .info-box {
+            background: #3498db;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+        
+        .timeline-baroque {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+        
+        .year-marker {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #8e44ad, #3498db);
+            border-radius: 10px;
+            color: white;
+        }
+        
+        .year {
+            font-size: 2em;
+            font-weight: bold;
+            min-width: 150px;
+        }
+        
+        .event {
+            flex: 1;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎻 GLASBA BAROKA 🎺</h1>
+        <p class="subtitle">1600-1750 • Interaktivne dejavnosti</p>
+        
+        <!-- Uvod -->
+        <div class="info-box">
+            <h3 style="margin-bottom: 15px;">Kaj je barok?</h3>
+            <p>Barok je glasbeno obdobje polno bogastva, okraskov in drame! Beseda "barok" izvira iz portugalske besede za "nepravilno biserno perlo". Glasba je bila kompleksna, čustvena in spektakularna!</p>
+        </div>
+        
+        <!-- DEJAVNOST 1: Spoznaj skladatelje -->
+        <div class="activity-section">
+            <h2>🎼 Dejavnost 1: Veliki skladatelji baroka</h2>
+            <p>Klikni na vsakega skladatelja, da izvečveš več o njem!</p>
+            
+            <div class="composer-gallery">
+                <div class="composer-card" onclick="showComposer('bach')">
+                    <div class="composer-portrait">🎹</div>
+                    <div class="composer-name">Johann Sebastian Bach</div>
+                    <div class="composer-dates">1685-1750</div>
+                    <p style="margin-top: 10px;">Nemčija</p>
+                </div>
+                
+                <div class="composer-card" onclick="showComposer('handel')">
+                    <div class="composer-portrait">🎺</div>
+                    <div class="composer-name">George Frideric Händel</div>
+                    <div class="composer-dates">1685-1759</div>
+                    <p style="margin-top: 10px;">Nemčija/Anglija</p>
+                </div>
+                
+                <div class="composer-card" onclick="showComposer('vivaldi')">
+                    <div class="composer-portrait">🎻</div>
+                    <div class="composer-name">Antonio Vivaldi</div>
+                    <div class="composer-dates">1678-1741</div>
+                    <p style="margin-top: 10px;">Italija</p>
+                </div>
+                
+                <div class="composer-card" onclick="showComposer('purcell')">
+                    <div class="composer-portrait">🎭</div>
+                    <div class="composer-name">Henry Purcell</div>
+                    <div class="composer-dates">1659-1695</div>
+                    <p style="margin-top: 10px;">Anglija</p>
+                </div>
+            </div>
+            
+            <div id="composer-info" class="hidden" style="background: #3498db; color: white; padding: 30px; border-radius: 15px; margin-top: 25px;">
+                <h3 id="composer-title"></h3>
+                <p id="composer-bio" style="font-size: 1.1em; line-height: 1.8;"></p>
+            </div>
+        </div>
+        
+        <!-- DEJAVNOST 2: Značilnosti baroka -->
+        <div class="activity-section">
+            <h2>✨ Dejavnost 2: Značilnosti baročne glasbe</h2>
+            <p>Klikni na vsako značilnost, da izvečveš več!</p>
+            
+            <div class="characteristics-list">
+                <div class="characteristic-item" onclick="showCharacteristic('continuo')">
+                    <div class="characteristic-icon">🎹</div>
+                    <div>
+                        <h3>BASSO CONTINUO</h3>
+                        <p>Stalna bas linija</p>
+                    </div>
+                </div>
+                
+                <div class="characteristic-item" onclick="showCharacteristic('kontrapunkt')">
+                    <div class="characteristic-icon">🎵</div>
+                    <div>
+                        <h3>KONTRAPUNKT</h3>
+                        <p>Prepletanje melodij</p>
+                    </div>
+                </div>
+                
+                <div class="characteristic-item" onclick="showCharacteristic('ornamentika')">
+                    <div class="characteristic-icon">✨</div>
+                    <div>
+                        <h3>ORNAMENTIKA</h3>
+                        <p>Bogati okraski</p>
+                    </div>
+                </div>
+                
+                <div class="characteristic-item" onclick="showCharacteristic('dinamika')">
+                    <div class="characteristic-icon">📊</div>
+                    <div>
+                        <h3>DINAMIKA TERAS</h3>
+                        <p>Nenadne spremembe glasnosti</p>
+                    </div>
+                </div>
+                
+                <div class="characteristic-item" onclick="showCharacteristic('afekt')">
+                    <div class="characteristic-icon">❤️</div>
+                    <div>
+                        <h3>AFEKTNA TEORIJA</h3>
+                        <p>Glasba izraža čustva</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="characteristic-info" class="hidden" style="background: white; padding: 25px; border-radius: 15px; margin-top: 20px; border-left: 5px solid #8e44ad;">
+                <h3 id="char-title" style="color: #8e44ad;"></h3>
+                <p id="char-desc" style="font-size: 1.1em; line-height: 1.8; margin-top: 10px;"></p>
+            </div>
+        </div>
+        
+        <!-- DEJAVNOST 3: Poslušalski vodnik -->
+        <div class="activity-section">
+            <h2>🎧 Dejavnost 3: Kaj poslušati?</h2>
+            
+            <div class="listening-guide">
+                <h3 style="margin-bottom: 20px;">🎼 Poslušalski vodnik za barok 🎼</h3>
+                <p>Tukaj so najbolj znana dela baroka, ki jih morate poslušati!</p>
+            </div>
+            
+            <div class="piece-card">
+                <div class="piece-title">🌸 Antonio Vivaldi - "Pomlad" (iz Štirih letnih časov)</div>
+                <p><strong>Kaj poslušati:</strong> Opazuj dialog med solo violino in orkestrom. Poslušaj, kako glasba opisuje pomladne zvoke - petje ptic, žuborenje potoka!</p>
+                <p><strong>Stil:</strong> Concerto za violino in orkester</p>
+                <p><strong>Trajanje:</strong> ~10 minut</p>
+                <button class="btn" onclick="alert('Odpri YouTube in poišči: Vivaldi Spring Four Seasons')">🎬 Odpri na YouTube</button>
+            </div>
+            
+            <div class="piece-card">
+                <div class="piece-title">🎹 J.S. Bach - "Toccata in fuga v d-molu"</div>
+                <p><strong>Kaj poslušati:</strong> Mogočen zvok orgel! Dramatični začetek. Fuga - poslušaj, kako se tema ponavlja v različnih glasovih.</p>
+                <p><strong>Stil:</strong> Orgelska glasba</p>
+                <p><strong>Trajanje:</strong> ~9 minut</p>
+                <button class="btn" onclick="alert('Odpri YouTube in poišči: Bach Toccata and Fugue in D minor')">🎬 Odpri na YouTube</button>
+            </div>
+            
+            <div class="piece-card">
+                <div class="piece-title">🎺 G.F. Händel - "Aleluja zbor" (iz Mesija)</div>
+                <p><strong>Kaj poslušati:</strong> Moč in veličina zborovske glasbe! Eden najbolj slavnih zborov vseh časov. Poslušaj, kako se gradijo napetosti.</p>
+                <p><strong>Stil:</strong> Oratorij (zbor + orkester)</p>
+                <p><strong>Trajanje:</strong> ~4 minute</p>
+                <button class="btn" onclick="alert('Odpri YouTube in poišči: Handel Hallelujah Chorus')">🎬 Odpri na YouTube</button>
+            </div>
+        </div>
+        
+        <!-- DEJAVNOST 4: Kviz -->
+        <div class="activity-section">
+            <h2>❓ Dejavnost 4: Baročni kviz</h2>
+            
+            <div class="quiz-section">
+                <div class="quiz-question">1. Kdaj je bilo obdobje baroka?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">1500-1600</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">1600-1750</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">1750-1850</div>
+                </div>
+            </div>
+            
+            <div class="quiz-section">
+                <div class="quiz-question">2. Kdo je napisal "Štiri letne čase"?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Bach</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Vivaldi</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Händel</div>
+                </div>
+            </div>
+            
+            <div class="quiz-section">
+                <div class="quiz-question">3. Kaj je kontrapunkt?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">En glas poje</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Več melodij se prepleta</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Glasba brez not</div>
+                </div>
+            </div>
+            
+            <div class="quiz-section">
+                <div class="quiz-question">4. Kateri inštrument je v baroku nadomestil čembalo?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Klavir je nadomestil čembalo šele v klasicizmu!</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Čembalo je BILO glavni inštrument baroka</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Kitara</div>
+                </div>
+            </div>
+            
+            <div class="quiz-section">
+                <div class="quiz-question">5. Kako se imenuje Händelov najbolj znani oratorij?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Requiem</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Mesija</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Stvarjenje</div>
+                </div>
+            </div>
+            
+            <div id="total-score" class="score hidden"></div>
+        </div>
+        
+        <!-- Časovna črta -->
+        <div class="activity-section">
+            <h2>📅 Časovna črta baroka</h2>
+            
+            <div class="timeline-baroque">
+                <div class="year-marker">
+                    <div class="year">1600</div>
+                    <div class="event">Začetek obdobja baroka - prva opera (Jacopo Peri)</div>
+                </div>
+                
+                <div class="year-marker">
+                    <div class="year">1678</div>
+                    <div class="event">Rojstvo Antonia Vivaldija</div>
+                </div>
+                
+                <div class="year-marker">
+                    <div class="year">1685</div>
+                    <div class="event">Rojstvo Bacha in Händela (obe iste leto!)</div>
+                </div>
+                
+                <div class="year-marker">
+                    <div class="year">1725</div>
+                    <div class="event">Vivaldi: "Štiri letni časi"</div>
+                </div>
+                
+                <div class="year-marker">
+                    <div class="year">1742</div>
+                    <div class="event">Händel: "Mesija" (Aleluja zbor)</div>
+                </div>
+                
+                <div class="year-marker">
+                    <div class="year">1750</div>
+                    <div class="event">Smrt J.S. Bacha - konec obdobja baroka</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let score = 0;
+        let total = 0;
+        
+        const composerData = {
+            'bach': {
+                title: '🎹 Johann Sebastian Bach (1685-1750)',
+                bio: 'Največji mojster kontrapunkta! Napisal je več kot 1000 skladb. Imel je 20 otrok, mnogi so postali glasbeniki. Najbolj znana dela: Brandenburgški koncerti, Dobro temperiran klavir, Maša v h-molu. Umrl je kot skromni organist, šele kasneje so ga priznali za genija.'
+            },
+            'handel': {
+                title: '🎺 George Frideric Händel (1685-1759)',
+                bio: 'Mojster opere in oratorija. Rojen v Nemčiji, a večino življenja preživel v Angliji. Njegovo najpomembnejše delo je oratorij "Mesija" s slavnim "Aleluja" zborom. Bil je zelo priljubljen in bogat skladatelj. Pokopan v Westminster Abbey v Londonu.'
+            },
+            'vivaldi': {
+                title: '🎻 Antonio Vivaldi (1678-1741)',
+                bio: '"Rdeči duhovnik" (zaradi rdečih las). Bil je duhovnik in violinist. Napisal je več kot 500 koncertov! Njegovo najpomembnejše delo so "Štiri letni časi" - štirje koncerti za violino, ki opisujejo letne čase. Učil je na dekliškem sirotišnišču v Benetkah.'
+            },
+            'purcell': {
+                title: '🎭 Henry Purcell (1659-1695)',
+                bio: 'Najpomembnejši angleški skladatelj baroka. Napisal je prvo pomembno angleško opero "Dido in Enejas". Bil je dvorni skladatelj in organist. Umrl je mlad, pri 36 letih, a pustil je velik pečat v angleški glasbi. Pokopan v Westminster Abbey.'
+            }
+        };
+        
+        const characteristicData = {
+            'continuo': {
+                title: '🎹 BASSO CONTINUO',
+                desc: 'To je bila temeljna značilnost baročne glasbe. Basso continuo je stalna bas linija, ki jo je običajno igralo čembalo ali orgle skupaj z violončelom ali fagotom. Ta bas je bil temelj, na katerem je počivala vsa glasba. Kot fundament hiše!'
+            },
+            'kontrapunkt': {
+                title: '🎵 KONTRAPUNKT',
+                desc: 'Kontrapunkt pomeni, da se več melodičnih linij prepletajo hkrati. Vsak glas ali instrument ima svojo melodijo, ki se sklada z ostalimi. To ustvarja bogato in kompleksno zvočno tkanje. Bach je bil največji mojster kontrapunkta!'
+            },
+            'ornamentika': {
+                title: '✨ ORNAMENTIKA',
+                desc: 'Baročna glasba je bila bogato okrašena z različnimi dodatki in ukrasi melodije. Trilčki, mordenti in druge okrasne note so bile zelo pomembne. Kot nakit, ki polepša obleko - tako so okraski polepšali melodijo!'
+            },
+            'dinamika': {
+                title: '📊 DINAMIKA TERAS',
+                desc: 'Namesto postopnih sprememb glasnosti (kot danes), je baročna glasba uporabljala nenadne menjave med glasnim (forte) in tihim (piano). To imenujemo dinamika teras ali stopničasta dinamika - kot stopnice, ne kot klančina!'
+            },
+            'afekt': {
+                title: '❤️ AFEKTNA TEORIJA',
+                desc: 'Baročni skladatelji so verjeli, da lahko glasba izraža točno določena čustva ali "afekte". Vsak del glasbe je bil namenjen izražanju enega določenega čustva - veselje, žalost, jeza, ljubezen itd.'
+            }
+        };
+        
+        function showComposer(composer) {
+            const data = composerData[composer];
+            const infoDiv = document.getElementById('composer-info');
+            const titleDiv = document.getElementById('composer-title');
+            const bioDiv = document.getElementById('composer-bio');
+            
+            titleDiv.textContent = data.title;
+            bioDiv.textContent = data.bio;
+            infoDiv.classList.remove('hidden');
+            
+            window.scrollTo({
+                top: infoDiv.offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+        
+        function showCharacteristic(char) {
+            const data = characteristicData[char];
+            const infoDiv = document.getElementById('characteristic-info');
+            const titleDiv = document.getElementById('char-title');
+            const descDiv = document.getElementById('char-desc');
+            
+            titleDiv.textContent = data.title;
+            descDiv.textContent = data.desc;
+            infoDiv.classList.remove('hidden');
+            
+            window.scrollTo({
+                top: infoDiv.offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+        
+        function checkAnswer(option, isCorrect) {
+            const options = option.parentElement.querySelectorAll('.quiz-option');
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            total++;
+            if (isCorrect) {
+                score++;
+                option.classList.add('correct');
+            } else {
+                option.classList.add('wrong');
+            }
+            
+            const scoreDiv = document.getElementById('total-score');
+            scoreDiv.textContent = `Tvoj rezultat: ${score} / ${total}`;
+            scoreDiv.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
